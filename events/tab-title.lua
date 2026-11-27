@@ -187,6 +187,20 @@ local colors = {
 -- Helper functions
 -- ================
 
+---@param blink_rate integer
+local function update_active_tab_colors(blink_rate)
+   local milliseconds = tonumber(wezterm.time.now():format_utc('%s%3f'))
+   -- 和光标共用切换间隔，标签在两档蓝色之间切换。
+   local dimmed = blink_rate > 0 and math.floor(milliseconds / blink_rate) % 2 == 1
+   local background = dimmed and '#6688bd' or '#89b4fa'
+   colors.text_active.bg = background
+   colors.unseen_output_active.bg = background
+   colors.scircle_active.fg = background
+   colors.progress_percentage_active.bg = background
+   colors.progress_error_active.bg = background
+   colors.progress_indeterminate_active.bg = background
+end
+
 ---@param pct number
 local function _pct_to_frame(pct)
    local frame = math.floor(pct * #ICON_PROGRESS_PCT_FRAMES / 100)
@@ -436,7 +450,8 @@ end
 ---@param tab TabInformation
 ---@param hover boolean
 ---@param max_width number
-function Tab:update_cells(event_opts, tab, hover, max_width)
+---@param blink_rate integer
+function Tab:update_cells(event_opts, tab, hover, max_width, blink_rate)
    self.has_icon = false
    self.has_unseen = false
    self.has_progress = false
@@ -444,6 +459,7 @@ function Tab:update_cells(event_opts, tab, hover, max_width)
    local tab_state = 'default'
    if tab.is_active then
       tab_state = 'active'
+      update_active_tab_colors(blink_rate)
    elseif hover then
       tab_state = 'hover'
    end
@@ -601,13 +617,13 @@ M.setup = function(opts)
    end)
 
    -- BUILTIN EVENT
-   wezterm.on('format-tab-title', function(tab, _tabs, _panes, _config, hover, max_width)
+   wezterm.on('format-tab-title', function(tab, _tabs, _panes, config, hover, max_width)
       if not tab_list[tab.tab_id] then
          tab_list[tab.tab_id] = Tab:new()
       end
 
       -- `max_width` refers to the `tab_max_width` option set in `config/appearance.lua`
-      tab_list[tab.tab_id]:update_cells(valid_opts, tab, hover, max_width)
+      tab_list[tab.tab_id]:update_cells(valid_opts, tab, hover, max_width, config.cursor_blink_rate)
       return tab_list[tab.tab_id]:render()
    end)
 end

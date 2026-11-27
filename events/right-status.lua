@@ -100,19 +100,30 @@ M.setup = function(opts)
 
    ---@cast valid_opts Event.RightStatusOptions
 
+   local status = ''
+   local status_second
+
    wezterm.on('update-status', function(window, _pane)
-      local battery_text, battery_icon = battery_info()
-
-      cells
-         :update_segment_text('date_text', wezterm.strftime(valid_opts.date_format))
-         :update_segment_text('battery_icon', battery_icon)
-         :update_segment_text('battery_text', battery_text)
-
-      window:set_right_status(
-         wezterm.format(
+      local now = os.time()
+      if now ~= status_second then
+         local battery_text, battery_icon = battery_info()
+         cells
+            :update_segment_text('date_text', wezterm.strftime(valid_opts.date_format))
+            :update_segment_text('battery_icon', battery_icon)
+            :update_segment_text('battery_text', battery_text)
+         status = wezterm.format(
             cells:render({ 'date_icon', 'date_text', 'separator', 'battery_icon', 'battery_text' })
          )
-      )
+         status_second = now
+      end
+
+      if window:is_focused() then
+         local tenths = wezterm.time.now():format_utc('%3f'):sub(1, 1)
+         -- 末尾的 ANSI 颜色序列不占显示宽度，用来触发前台标签栏重绘。
+         window:set_right_status(status .. '\x1b[38;5;' .. tenths .. 'm')
+      else
+         window:set_right_status(status)
+      end
    end)
 end
 

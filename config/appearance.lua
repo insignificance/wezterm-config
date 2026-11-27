@@ -14,11 +14,11 @@ return {
 
    -- cursor
    animation_fps = 120,
-   cursor_blink_ease_in = 'EaseOut',
-   cursor_blink_ease_out = 'EaseOut',
-   -- 默认保持方块光标常亮，方便在背景图上定位。
-   default_cursor_style = 'SteadyBlock',
-   cursor_blink_rate = 650,
+   cursor_blink_ease_in = 'Constant',
+   cursor_blink_ease_out = 'Constant',
+   -- 方块光标每 0.75 秒在显示和隐藏之间切换。
+   default_cursor_style = 'BlinkingBlock',
+   cursor_blink_rate = 750,
 
    -- color scheme
    colors = colors,
