@@ -238,7 +238,7 @@ Most of the key bindings revolve around a <kbd>SUPER</kbd> and <kbd>SUPER_REV</k
 | <kbd>F3</kbd>                     | `ShowLauncher`                              |
 | <kbd>F4</kbd>                     | `ShowLauncher` <sub>(tabs only)</sub>       |
 | <kbd>F5</kbd>                     | `ShowLauncher` <sub>(workspaces only)</sub> |
-| <kbd>F11</kbd>                    | `ToggleFullScreen`                          |
+| <kbd>Ctrl</kbd>+<kbd>Cmd</kbd>+<kbd>F</kbd> (macOS), <kbd>F11</kbd> (Windows/Linux) | `ToggleFullScreen` |
 | <kbd>F12</kbd>                    | `ShowDebugOverlay`                          |
 | <kbd>SUPER</kbd>+<kbd>f</kbd>     | Search Text                                 |
 | <kbd>SUPER_REV</kbd>+<kbd>u</kbd> | Open URL                                    |
@@ -328,10 +328,10 @@ Most of the key bindings revolve around a <kbd>SUPER</kbd> and <kbd>SUPER_REV</k
 
 | Keys                              | Action                  |
 | --------------------------------- | ----------------------- |
-| <kbd>SUPER_REV</kbd>+<kbd>k</kbd> | Move to Pane (Up)       |
-| <kbd>SUPER_REV</kbd>+<kbd>j</kbd> | Move to Pane (Down)     |
-| <kbd>SUPER_REV</kbd>+<kbd>h</kbd> | Move to Pane (Left)     |
-| <kbd>SUPER_REV</kbd>+<kbd>l</kbd> | Move to Pane (Right)    |
+| <kbd>SUPER_REV</kbd>+<kbd>↑</kbd> | Move to Pane (Up)       |
+| <kbd>SUPER_REV</kbd>+<kbd>↓</kbd> | Move to Pane (Down)     |
+| <kbd>SUPER_REV</kbd>+<kbd>←</kbd> | Move to Pane (Left)     |
+| <kbd>SUPER_REV</kbd>+<kbd>→</kbd> | Move to Pane (Right)    |
 | <kbd>SUPER_REV</kbd>+<kbd>p</kbd> | Swap with selected Pane |
 
 ##### Panes: Scroll Pane
